@@ -1,0 +1,13 @@
+# Secretos y entorno local
+.env
+.env.local
+
+# Binarios y salidas de desarrollo
+tmp/
+*.exe
+*.test
+build-errors.log
+
+# Editores
+.vscode/
+.idea/

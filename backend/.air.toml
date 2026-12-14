@@ -1,0 +1,45 @@
+#:schema https://json.schemastore.org/any.json
+
+env_files = [".env"]
+root = "."
+testdata_dir = "testdata"
+tmp_dir = "tmp"
+
+[build]
+  args_bin = []
+  bin = "./tmp/api"
+  cmd = "go build -o ./tmp/api ./cmd/api"
+  delay = 800
+  entrypoint = ["./tmp/api"]
+  exclude_dir = ["tmp", "vendor", "testdata"]
+  exclude_file = []
+  exclude_regex = ["_test.go"]
+  include_dir = ["internal/web"]
+  include_ext = ["go", "html", "css", "js", "env", "toml"]
+  kill_delay = "2s"
+  log = "tmp/build-errors.log"
+  send_interrupt = true
+  stop_on_error = true
+
+  [build.windows]
+    args_bin = []
+    bin = "tmp\\api.exe"
+    cmd = "go build -o ./tmp/api.exe ./cmd/api"
+    entrypoint = ["tmp\\api.exe"]
+    full_bin = ""
+
+[color]
+  app = ""
+  build = "yellow"
+  main = "magenta"
+  mode = ""
+  runner = "green"
+  watcher = "cyan"
+
+[log]
+  main_only = false
+  silent = false
+  time = true
+
+[misc]
+  clean_on_exit = true

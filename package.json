@@ -1,0 +1,1 @@
+{"name":"freemoney","private":true,"workspaces":["apps/*","packages/*"],"scripts":{"dev:store":"bun --cwd apps/store dev","dev:admin":"bun --cwd apps/admin dev","build":"bun --cwd apps/store build && bun --cwd apps/admin build"}}
